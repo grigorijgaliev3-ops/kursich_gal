@@ -1,0 +1,7 @@
+RewriteEngine On
+
+# API is available both as /api/... and directly from the site root.
+RewriteCond %{REQUEST_URI} !^/\.well-known(/|$)
+RewriteCond %{REQUEST_URI} !^/api(/|$)
+RewriteCond %{REQUEST_URI} !^/assets(/|$)
+RewriteRule ^(.*)$ api/index.php [L,QSA]

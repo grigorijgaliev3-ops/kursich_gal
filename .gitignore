@@ -1,0 +1,13 @@
+# Temporary and generated files
+.tmp/
+food_delivery_api_source.zip
+
+# Local database credentials (use app_src/config/db.example.php)
+app_src/config/db.php
+
+# Superseded TЗ draft
+ТЗ_Курьерская_доставка_еды_Галиев.docx
+
+# Python caches
+__pycache__/
+*.pyc

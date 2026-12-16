@@ -1,0 +1,9 @@
+/vendor/
+/config/db.php
+/runtime/*
+!/runtime/.gitkeep
+!/runtime/logs/
+!/runtime/logs/.gitkeep
+/assets/upload/*
+!/assets/upload/.gitkeep
+*.log
