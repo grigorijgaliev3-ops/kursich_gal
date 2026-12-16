@@ -1,55 +1,12 @@
 {
   "info": {
-    "_postman_id": "5f1d2a36-8a9e-4a1a-9f4e-2f37b8a0e001",
-    "name": "Курьерская доставка еды — REST API",
-    "description": "Коллекция запросов к REST API курсового проекта. Порядок работы: папка «Авторизация» (получить токены) → остальные папки. Базовый адрес задаётся переменной baseUrl.",
+    "name": "Курьерская доставка еды — REST API (полная коллекция)",
+    "description": "Коллекция для проверки всех функций REST API. Запускать последовательно сверху вниз; тестовые данные создаются и удаляются в пределах коллекции.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://k-galiev.xn--80ahdri7a.site/api"
-    },
-    {
-      "key": "adminToken",
-      "value": ""
-    },
-    {
-      "key": "restaurantToken",
-      "value": ""
-    },
-    {
-      "key": "courierToken",
-      "value": ""
-    },
-    {
-      "key": "courier2Token",
-      "value": ""
-    },
-    {
-      "key": "clientToken",
-      "value": ""
-    },
-    {
-      "key": "newPhone",
-      "value": "+79000000099"
-    },
-    {
-      "key": "orderId",
-      "value": "1"
-    },
-    {
-      "key": "menuItemId",
-      "value": "1"
-    },
-    {
-      "key": "userId",
-      "value": "4"
-    }
-  ],
   "item": [
     {
-      "name": "Авторизация и профиль",
+      "name": "00. Аутентификация и регистрация",
       "item": [
         {
           "name": "Вход администратора",
@@ -62,7 +19,6 @@
               }
             ],
             "url": "{{baseUrl}}/login",
-            "description": "Сохраняет токен в переменную коллекции adminToken.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"+79000000001\",\n  \"password\": \"Admin123!\"\n}",
@@ -79,8 +35,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('adminToken', pm.response.json().data.token);"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('adminToken', pm.response.json().data.token);",
+                  "pm.test('Токен получен', function () { pm.expect(pm.response.json().data.token).to.be.a('string'); });"
                 ]
               }
             }
@@ -97,7 +54,6 @@
               }
             ],
             "url": "{{baseUrl}}/login",
-            "description": "Сохраняет токен в переменную коллекции restaurantToken.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"+79000000002\",\n  \"password\": \"Restaurant123!\"\n}",
@@ -114,8 +70,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('restaurantToken', pm.response.json().data.token);"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('restaurantToken', pm.response.json().data.token);",
+                  "pm.test('Токен получен', function () { pm.expect(pm.response.json().data.token).to.be.a('string'); });"
                 ]
               }
             }
@@ -132,7 +89,6 @@
               }
             ],
             "url": "{{baseUrl}}/login",
-            "description": "Сохраняет токен в переменную коллекции courierToken.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"+79000000003\",\n  \"password\": \"Courier123!\"\n}",
@@ -149,8 +105,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('courierToken', pm.response.json().data.token);"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('courierToken', pm.response.json().data.token);",
+                  "pm.test('Токен получен', function () { pm.expect(pm.response.json().data.token).to.be.a('string'); });"
                 ]
               }
             }
@@ -167,7 +124,6 @@
               }
             ],
             "url": "{{baseUrl}}/login",
-            "description": "Сохраняет токен в переменную коллекции courier2Token.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"+79000000005\",\n  \"password\": \"Courier123!\"\n}",
@@ -184,8 +140,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('courier2Token', pm.response.json().data.token);"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('courier2Token', pm.response.json().data.token);",
+                  "pm.test('Токен получен', function () { pm.expect(pm.response.json().data.token).to.be.a('string'); });"
                 ]
               }
             }
@@ -202,7 +159,6 @@
               }
             ],
             "url": "{{baseUrl}}/login",
-            "description": "Сохраняет токен в переменную коллекции clientToken.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone\": \"+79000000004\",\n  \"password\": \"Client123!\"\n}",
@@ -219,15 +175,16 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('clientToken', pm.response.json().data.token);"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('clientToken', pm.response.json().data.token);",
+                  "pm.test('Токен получен', function () { pm.expect(pm.response.json().data.token).to.be.a('string'); });"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Регистрация клиента",
+          "name": "Регистрация нового клиента",
           "request": {
             "method": "POST",
             "header": [
@@ -237,10 +194,9 @@
               }
             ],
             "url": "{{baseUrl}}/register",
-            "description": "Публичная регистрация всегда создаёт роль client.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"first_name\": \"Тестовый\",\n  \"last_name\": \"Клиент\",\n  \"phone\": \"{{newPhone}}\",\n  \"address\": \"Санкт-Петербург, ул. Тестовая, д. 5, кв. 7\",\n  \"password\": \"Test123!\"\n}",
+              "raw": "{\n  \"first_name\": \"Тест\",\n  \"last_name\": \"Клиент\",\n  \"phone\": \"{{newPhone}}\",\n  \"address\": \"Санкт-Петербург, ул. Тестовая, д. 1\",\n  \"password\": \"Test123!\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -254,8 +210,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const phone = '+7999' + Math.floor(1000000 + Math.random() * 9000000);",
-                  "pm.collectionVariables.set('newPhone', phone);"
+                  "const n = String(Math.floor(1000000 + Math.random() * 9000000));",
+                  "pm.collectionVariables.set('newPhoneDigits', n);",
+                  "pm.collectionVariables.set('newPhone', '+7999' + n);"
                 ]
               }
             },
@@ -264,20 +221,93 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 204', () => pm.response.to.have.status(204));",
-                  "pm.test('Телефон сохранён', () => pm.expect(pm.collectionVariables.get('newPhone')).to.be.a('string'));"
+                  "pm.test('Статус 204', function () { pm.response.to.have.status(204); });"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Профиль текущего пользователя",
+          "name": "Повторная регистрация того же телефона",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Тест\",\n  \"last_name\": \"Клиент\",\n  \"phone\": \"{{newPhone}}\",\n  \"address\": \"Санкт-Петербург, ул. Тестовая, д. 1\",\n  \"password\": \"Test123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Вход с неверным паролем",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+79000000004\",\n  \"password\": \"WrongPassword1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01. Разграничение прав доступа",
+      "item": [
+        {
+          "name": "Клиент не может смотреть чужие заказы через админский метод",
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/profile",
-            "description": "",
+            "url": "{{baseUrl}}/admin/orders",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -295,14 +325,307 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 200', () => pm.response.to.have.status(200));"
+                  "pm.test('Статус 403', function () { pm.response.to.have.status(403); });"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Изменение профиля",
+          "name": "Сотрудник ресторана не может смотреть админские заказы",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/orders",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{restaurantToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Курьер не может смотреть заказы клиентов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{courierToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Администратор не может смотреть заказы как клиент",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Клиент не может управлять пользователями",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/users",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02. Рестораны и меню (публичный доступ)",
+      "item": [
+        {
+          "name": "Список ресторанов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/restaurants?per_page=100",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть пагинация', function () { pm.expect(pm.response.json()).to.have.property('pagination'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Поиск и фильтр ресторанов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/restaurants?search=%D0%9F%D0%B8%D1%86%D1%86%D0%B0&is_open=true",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть пагинация', function () { pm.expect(pm.response.json()).to.have.property('pagination'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Поиск с превышением длины",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/restaurants?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Карточка ресторана",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/restaurants/1",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Меню ресторана",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/restaurants/1/menu",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть пагинация', function () { pm.expect(pm.response.json()).to.have.property('pagination'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03. Профиль и заказы клиента",
+      "item": [
+        {
+          "name": "Профиль клиента",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/profile",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Обновление профиля",
           "request": {
             "method": "PATCH",
             "header": [
@@ -312,17 +635,6 @@
               }
             ],
             "url": "{{baseUrl}}/profile",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{clientToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"first_name\": \"Иван\",\n  \"last_name\": \"Петров\",\n  \"address\": \"Санкт-Петербург, ул. Примерная, д. 1, кв. 10\"\n}",
@@ -331,73 +643,7 @@
                   "language": "json"
                 }
               }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Публичные рестораны и меню",
-      "item": [
-        {
-          "name": "Список ресторанов",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/restaurants?per_page=100",
-            "description": ""
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Статус 200', () => pm.response.to.have.status(200));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Поиск ресторанов",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/restaurants?search=Пицц&is_open=true",
-            "description": ""
-          }
-        },
-        {
-          "name": "Карточка ресторана",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/restaurants/1",
-            "description": ""
-          }
-        },
-        {
-          "name": "Меню ресторана",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/restaurants/1/menu",
-            "description": ""
-          }
-        }
-      ]
-    },
-    {
-      "name": "Клиент — заказы",
-      "item": [
-        {
-          "name": "Мои заказы",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/orders",
-            "description": "",
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -415,15 +661,91 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Есть пагинация', () => pm.expect(pm.response.json()).to.have.property('pagination'));"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Оформить заказ",
+          "name": "Профиль с недопустимым именем",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Иван2\",\n  \"last_name\": \"Петров\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Мои заказы",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть пагинация', function () { pm.expect(pm.response.json()).to.have.property('pagination'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создание заказа",
           "request": {
             "method": "POST",
             "header": [
@@ -433,7 +755,15 @@
               }
             ],
             "url": "{{baseUrl}}/orders",
-            "description": "Сохраняет id нового заказа в переменную orderId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurant_id\": 1,\n  \"items\": [\n    {\n      \"menu_item_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"menu_item_id\": 3,\n      \"quantity\": 1\n    }\n  ],\n  \"address\": \"Санкт-Петербург, ул. Примерная, д. 5, кв. 7\",\n  \"comment\": \"Доставка к подъезду\",\n  \"payment\": \"cash\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -443,15 +773,6 @@
                   "type": "string"
                 }
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"restaurant_id\": 1,\n  \"items\": [\n    {\n      \"menu_item_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"menu_item_id\": 3,\n      \"quantity\": 1\n    }\n  ],\n  \"address\": \"Санкт-Петербург, ул. Тестовая, д. 5, кв. 7\",\n  \"comment\": \"Позвонить у подъезда\",\n  \"payment\": \"cash\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           },
           "event": [
@@ -460,7 +781,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Статус 201', function () { pm.response.to.have.status(201); });",
                   "pm.collectionVariables.set('orderId', String(pm.response.json().data.id));"
                 ]
               }
@@ -468,12 +789,25 @@
           ]
         },
         {
-          "name": "Карточка заказа",
+          "name": "Заказ с блюдом другого ресторана",
           "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/orders/{{orderId}}",
-            "description": "",
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurant_id\": 1,\n  \"items\": [\n    {\n      \"menu_item_id\": 5,\n      \"quantity\": 1\n    }\n  ],\n  \"address\": \"Санкт-Петербург, ул. Примерная, д. 5, кв. 7\",\n  \"payment\": \"cash\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -484,10 +818,54 @@
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "Изменить адрес и комментарий",
+          "name": "Просмотр созданного заказа",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/orders/{{orderId}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Изменение адреса и комментария",
           "request": {
             "method": "PATCH",
             "header": [
@@ -497,35 +875,15 @@
               }
             ],
             "url": "{{baseUrl}}/orders/{{orderId}}",
-            "description": "Доступно только для заказа в статусе new.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{clientToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"address\": \"Санкт-Петербург, ул. Новая, д. 8, кв. 2\",\n  \"comment\": \"Уточнённый комментарий\"\n}",
+              "raw": "{\n  \"address\": \"Санкт-Петербург, ул. Новая, д. 8, кв. 2\",\n  \"comment\": \"Комментарий обновлён\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            }
-          }
-        },
-        {
-          "name": "Отменить заказ",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/orders/{{orderId}}",
-            "description": "Доступно только для заказа в статусе new.",
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -543,7 +901,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 204', () => pm.response.to.have.status(204));"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -552,7 +910,7 @@
       ]
     },
     {
-      "name": "Ресторан — заказы и меню",
+      "name": "04. Обработка заказов рестораном",
       "item": [
         {
           "name": "Заказы ресторана",
@@ -560,7 +918,10 @@
             "method": "GET",
             "header": [],
             "url": "{{baseUrl}}/restaurant/orders",
-            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -571,10 +932,22 @@
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть пагинация', function () { pm.expect(pm.response.json()).to.have.property('pagination'); });"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "Принять заказ",
+          "name": "Принятие заказа",
           "request": {
             "method": "PATCH",
             "header": [
@@ -584,17 +957,6 @@
               }
             ],
             "url": "{{baseUrl}}/restaurant/orders/{{orderId}}",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{restaurantToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"accepted\"\n}",
@@ -603,21 +965,7 @@
                   "language": "json"
                 }
               }
-            }
-          }
-        },
-        {
-          "name": "Начать приготовление",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/restaurant/orders/{{orderId}}",
-            "description": "",
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -627,7 +975,31 @@
                   "type": "string"
                 }
               ]
-            },
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Заказ готовится",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/restaurant/orders/{{orderId}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"preparing\"\n}",
@@ -636,8 +1008,29 @@
                   "language": "json"
                 }
               }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{restaurantToken}}",
+                  "type": "string"
+                }
+              ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Заказ готов",
@@ -650,7 +1043,15 @@
               }
             ],
             "url": "{{baseUrl}}/restaurant/orders/{{orderId}}",
-            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ready\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -660,20 +1061,22 @@
                   "type": "string"
                 }
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"ready\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
               }
             }
-          }
+          ]
         },
         {
-          "name": "Отклонить заказ",
+          "name": "Недопустимый переход статуса",
           "request": {
             "method": "PATCH",
             "header": [
@@ -683,35 +1086,15 @@
               }
             ],
             "url": "{{baseUrl}}/restaurant/orders/{{orderId}}",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{restaurantToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Закончились ингредиенты\"\n}",
+              "raw": "{\n  \"status\": \"accepted\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            }
-          }
-        },
-        {
-          "name": "Меню ресторана",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/restaurant/menu",
-            "description": "",
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -722,10 +1105,605 @@
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05. Доставка курьером",
+      "item": [
+        {
+          "name": "Доступные заказы курьеру",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/courier/orders/available",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{courierToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть пагинация', function () { pm.expect(pm.response.json()).to.have.property('pagination'); });",
+                  "pm.test('Нужный заказ есть в списке', function () {",
+                  "    const list = pm.response.json().data;",
+                  "    pm.expect(list.some(function (o) {",
+                  "        return Number(o.id) === Number(pm.collectionVariables.get('orderId'));",
+                  "    })).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "Создать блюдо",
+          "name": "Курьер принимает заказ",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/courier/orders/{{orderId}}/accept",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{courierToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Второй курьер не может принять уже занятый заказ",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/courier/orders/{{orderId}}/accept",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{courier2Token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Курьер забирает заказ",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courier/orders/{{orderId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"picked_up\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{courierToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Курьер доставляет заказ",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courier/orders/{{orderId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"delivered\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{courierToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "История доставок курьера",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/courier/orders",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{courierToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть пагинация', function () { pm.expect(pm.response.json()).to.have.property('pagination'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Клиент видит доставленный заказ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/orders/{{orderId}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.expect(pm.response.json().data.status).to.eql('delivered');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06. Отмена и отклонение заказа",
+      "item": [
+        {
+          "name": "Заказ для отмены клиентом",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurant_id\": 1,\n  \"items\": [\n    {\n      \"menu_item_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"menu_item_id\": 3,\n      \"quantity\": 1\n    }\n  ],\n  \"address\": \"Санкт-Петербург, ул. Примерная, д. 5, кв. 7\",\n  \"comment\": \"Доставка к подъезду\",\n  \"payment\": \"cash\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('orderIdToCancel', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ресторан принимает заказ для отмены",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/restaurant/orders/{{orderIdToCancel}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"accepted\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{restaurantToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Клиент отменяет принятый заказ",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/orders/{{orderIdToCancel}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Клиент видит отменённый заказ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/orders/{{orderIdToCancel}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.expect(pm.response.json().data.status).to.eql('cancelled');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Заказ для отклонения рестораном",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurant_id\": 1,\n  \"items\": [\n    {\n      \"menu_item_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"menu_item_id\": 3,\n      \"quantity\": 1\n    }\n  ],\n  \"address\": \"Санкт-Петербург, ул. Примерная, д. 5, кв. 7\",\n  \"comment\": \"Доставка к подъезду\",\n  \"payment\": \"cash\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('orderIdToReject', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ресторан отклоняет заказ",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/restaurant/orders/{{orderIdToReject}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"rejected\",\n  \"reason\": \"Нет в наличии\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{restaurantToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Клиент видит отклонённый заказ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/orders/{{orderIdToReject}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.expect(pm.response.json().data.status).to.eql('rejected');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07. Меню и загрузка изображений",
+      "item": [
+        {
+          "name": "Меню ресторана сотрудником",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/restaurant/menu",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{restaurantToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть пагинация', function () { pm.expect(pm.response.json()).to.have.property('pagination'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создание блюда",
           "request": {
             "method": "POST",
             "header": [
@@ -735,7 +1713,15 @@
               }
             ],
             "url": "{{baseUrl}}/restaurant/menu",
-            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurant_id\": 1,\n  \"name\": \"Тестовое блюдо\",\n  \"description\": \"Блюдо для проверки CRUD\",\n  \"category\": \"Основные\",\n  \"price\": 123.45,\n  \"is_available\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -745,15 +1731,6 @@
                   "type": "string"
                 }
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"restaurant_id\": 1,\n  \"name\": \"Тестовое блюдо\",\n  \"description\": \"Описание тестового блюда\",\n  \"category\": \"Тест\",\n  \"price\": 123.45,\n  \"is_available\": true\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           },
           "event": [
@@ -762,7 +1739,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Статус 201', function () { pm.response.to.have.status(201); });",
                   "pm.collectionVariables.set('menuItemId', String(pm.response.json().data.id));"
                 ]
               }
@@ -770,7 +1747,7 @@
           ]
         },
         {
-          "name": "Изменить блюдо",
+          "name": "Изменение блюда",
           "request": {
             "method": "PATCH",
             "header": [
@@ -780,17 +1757,6 @@
               }
             ],
             "url": "{{baseUrl}}/restaurant/menu/{{menuItemId}}",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{restaurantToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"price\": 150,\n  \"is_available\": false\n}",
@@ -799,16 +1765,7 @@
                   "language": "json"
                 }
               }
-            }
-          }
-        },
-        {
-          "name": "Удалить блюдо",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/restaurant/menu/{{menuItemId}}",
-            "description": "",
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -826,29 +1783,18 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 204', () => pm.response.to.have.status(204));"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Загрузить изображение блюда",
+          "name": "Загрузка изображения блюда",
           "request": {
             "method": "POST",
             "header": [],
             "url": "{{baseUrl}}/menu/upload",
-            "description": "Выберите JPG/PNG до 5 МБ. Поле menu_item_id = id блюда.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{restaurantToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "body": {
               "mode": "formdata",
               "formdata": [
@@ -860,49 +1806,16 @@
                 {
                   "key": "image",
                   "type": "file",
-                  "src": []
+                  "src": "postman/test_upload.png"
                 }
               ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Курьер",
-      "item": [
-        {
-          "name": "Доступные заказы",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/courier/orders/available",
-            "description": "",
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{courierToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Принять заказ",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "url": "{{baseUrl}}/courier/orders/{{orderId}}/accept",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{courierToken}}",
+                  "value": "{{restaurantToken}}",
                   "type": "string"
                 }
               ]
@@ -914,109 +1827,397 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 200', () => pm.response.to.have.status(200));"
+                  "pm.test('Статус 204', function () { pm.response.to.have.status(204); });"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Забрать заказ",
+          "name": "Загрузка файла с неверным MIME-типом",
           "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/courier/orders/{{orderId}}",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{courierToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"picked_up\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Доставить заказ",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/courier/orders/{{orderId}}",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{courierToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"delivered\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "История доставок",
-          "request": {
-            "method": "GET",
+            "method": "POST",
             "header": [],
-            "url": "{{baseUrl}}/courier/orders",
-            "description": "",
+            "url": "{{baseUrl}}/menu/upload",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "menu_item_id",
+                  "value": "{{menuItemId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "postman/fake.jpg"
+                }
+              ]
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{courierToken}}",
+                  "value": "{{restaurantToken}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создание блюда с отрицательной ценой",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/restaurant/menu",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurant_id\": 1,\n  \"name\": \"Неверная цена\",\n  \"category\": \"Основные\",\n  \"price\": -1,\n  \"is_available\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{restaurantToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удаление тестового блюда",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/restaurant/menu/{{menuItemId}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{restaurantToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Администратор создаёт блюдо в другом ресторане",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/restaurant/menu",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurant_id\": 2,\n  \"name\": \"Админское блюдо\",\n  \"category\": \"Основные\",\n  \"price\": 200,\n  \"is_available\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('adminMenuItemId', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Администратор удаляет блюдо",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/restaurant/menu/{{adminMenuItemId}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
     {
-      "name": "Администратор",
+      "name": "08. Администрирование заказов",
       "item": [
         {
-          "name": "Все заказы с фильтрами",
+          "name": "Заказ для админского сценария",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurant_id\": 1,\n  \"items\": [\n    {\n      \"menu_item_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"menu_item_id\": 3,\n      \"quantity\": 1\n    }\n  ],\n  \"address\": \"Санкт-Петербург, ул. Примерная, д. 5, кв. 7\",\n  \"comment\": \"Доставка к подъезду\",\n  \"payment\": \"cash\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('orderIdAdmin', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ресторан принимает админский заказ",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/restaurant/orders/{{orderIdAdmin}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"accepted\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{restaurantToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Админский заказ готовится",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/restaurant/orders/{{orderIdAdmin}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"preparing\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{restaurantToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Админский заказ готов",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/restaurant/orders/{{orderIdAdmin}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ready\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{restaurantToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Админ видит готовые заказы",
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/admin/orders?per_page=20",
-            "description": "",
+            "url": "{{baseUrl}}/admin/orders?status=ready&per_page=20",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1027,10 +2228,22 @@
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть пагинация', function () { pm.expect(pm.response.json()).to.have.property('pagination'); });"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "Назначить курьера",
+          "name": "Админ назначает курьера",
           "request": {
             "method": "PATCH",
             "header": [
@@ -1039,18 +2252,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/admin/orders/{{orderId}}",
-            "description": "Курьер назначается только на заказ в статусе ready.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
-            },
+            "url": "{{baseUrl}}/admin/orders/{{orderIdAdmin}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"courier_id\": 3\n}",
@@ -1059,49 +2261,7 @@
                   "language": "json"
                 }
               }
-            }
-          }
-        },
-        {
-          "name": "Изменить статус заказа",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/admin/orders/{{orderId}}",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"cancelled\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Отменить заказ",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/admin/orders/{{orderId}}",
-            "description": "",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1119,14 +2279,85 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 204', () => pm.response.to.have.status(204));"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Создать ресторан",
+          "name": "Админ отменяет заказ",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/admin/orders/{{orderIdAdmin}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Админ с недопустимым фильтром статуса",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/orders?status=bad",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "09. Администрирование ресторанов",
+      "item": [
+        {
+          "name": "Создание ресторана",
           "request": {
             "method": "POST",
             "header": [
@@ -1136,7 +2367,15 @@
               }
             ],
             "url": "{{baseUrl}}/restaurants",
-            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Тестовый ресторан\",\n  \"category\": \"Тест\",\n  \"description\": \"Ресторан для проверки CRUD\",\n  \"address\": \"Санкт-Петербург, ул. Тестовая, д. 11\",\n  \"phone\": \"{{newRestaurantPhone}}\",\n  \"delivery_fee\": 120,\n  \"min_order\": 300,\n  \"is_open\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1146,20 +2385,32 @@
                   "type": "string"
                 }
               ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('newRestaurantPhone', '+7812' + String(Math.floor(1000000 + Math.random() * 9000000)));"
+                ]
+              }
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Тестовый ресторан\",\n  \"category\": \"Тест\",\n  \"description\": \"Проверка CRUD\",\n  \"address\": \"Санкт-Петербург, ул. Тестовая, д. 11\",\n  \"phone\": \"+78129999999\",\n  \"delivery_fee\": 120,\n  \"min_order\": 300,\n  \"is_open\": true\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('newRestaurantId', String(pm.response.json().data.id));"
+                ]
               }
             }
-          }
+          ]
         },
         {
-          "name": "Изменить ресторан",
+          "name": "Изменение ресторана",
           "request": {
             "method": "PATCH",
             "header": [
@@ -1168,18 +2419,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/restaurants/1",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
-            },
+            "url": "{{baseUrl}}/restaurants/{{newRestaurantId}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"delivery_fee\": 150,\n  \"min_order\": 500\n}",
@@ -1188,16 +2428,7 @@
                   "language": "json"
                 }
               }
-            }
-          }
-        },
-        {
-          "name": "Пользователи",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/users?per_page=100",
-            "description": "",
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1215,77 +2446,32 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 200', () => pm.response.to.have.status(200));",
-                  "const users = pm.response.json().data; const u = users.find(u => u.phone === '+79000000004'); if (u) pm.collectionVariables.set('userId', String(u.id));"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
           ]
         },
         {
-          "name": "Пользователь по id",
+          "name": "Создание ресторана с отрицательной доставкой",
           "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/users/{{userId}}",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Изменить роль пользователя",
-          "request": {
-            "method": "PATCH",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/users/{{userId}}",
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{adminToken}}",
-                  "type": "string"
-                }
-              ]
-            },
+            "url": "{{baseUrl}}/restaurants",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"role\": \"client\",\n  \"restaurant_id\": null,\n  \"is_blocked\": false\n}",
+              "raw": "{\n  \"name\": \"Неверный ресторан\",\n  \"category\": \"Тест\",\n  \"address\": \"Санкт-Петербург, ул. Тестовая, д. 12\",\n  \"phone\": \"+78129999994\",\n  \"delivery_fee\": -1,\n  \"min_order\": 300,\n  \"is_open\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            }
-          }
-        },
-        {
-          "name": "Заблокировать пользователя",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/users/{{userId}}",
-            "description": "",
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1295,7 +2481,188 @@
                   "type": "string"
                 }
               ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удаление тестового ресторана",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/restaurants/{{newRestaurantId}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
             },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "10. Управление пользователями",
+      "item": [
+        {
+          "name": "Поиск временного пользователя",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/users?search={{newPhoneDigits}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть пагинация', function () { pm.expect(pm.response.json()).to.have.property('pagination'); });",
+                  "pm.test('Временный пользователь найден', function () {",
+                  "    const user = pm.response.json().data.find(function (u) {",
+                  "        return u.phone === pm.collectionVariables.get('newPhone');",
+                  "    });",
+                  "    pm.expect(user).to.be.ok;",
+                  "    if (user) {",
+                  "        pm.collectionVariables.set('tempUserId', String(user.id));",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Карточка пользователя",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/users/{{tempUserId}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Изменение роли пользователя",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users/{{tempUserId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"courier\",\n  \"restaurant_id\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Блокировка пользователя",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users/{{tempUserId}}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"is_blocked\": true\n}",
@@ -1304,16 +2671,7 @@
                   "language": "json"
                 }
               }
-            }
-          }
-        },
-        {
-          "name": "Удалить пользователя",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/users/{{userId}}",
-            "description": "Удаление учётной записи; связанные заказы клиента удаляются каскадно.",
+            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1331,13 +2689,406 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Статус 204', () => pm.response.to.have.status(204));"
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Заблокированный пользователь не может войти",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"{{newPhone}}\",\n  \"password\": \"Test123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Разблокировка пользователя",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users/{{tempUserId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_blocked\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Недопустимая роль",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users/{{tempUserId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"superuser\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удаление временного пользователя",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/users/{{tempUserId}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалённый пользователь не найден",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/users/{{tempUserId}}",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 404', function () { pm.response.to.have.status(404); });"
                 ]
               }
             }
           ]
         }
       ]
+    },
+    {
+      "name": "11. Ошибки и CORS",
+      "item": [
+        {
+          "name": "Профиль без токена",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/profile",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Некорректный JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"phone\": \"+79000000004\",",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 400', function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Несуществующий ресторан",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/restaurants/999999",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CORS preflight",
+          "request": {
+            "method": "OPTIONS",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "http://example.com"
+              },
+              {
+                "key": "Access-Control-Request-Method",
+                "value": "POST"
+              },
+              {
+                "key": "Access-Control-Request-Headers",
+                "value": "Authorization, Content-Type"
+              }
+            ],
+            "url": "{{baseUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql('*');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://k-galiev.xn--80ahdri7a.site/api",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "restaurantToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "courierToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "courier2Token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clientToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newPhone",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newPhoneDigits",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newRestaurantPhone",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tempUserId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orderIdToCancel",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orderIdToReject",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orderIdAdmin",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "menuItemId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminMenuItemId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newRestaurantId",
+      "value": "",
+      "type": "string"
     }
   ]
 }

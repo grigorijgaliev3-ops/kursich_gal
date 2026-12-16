@@ -11,3 +11,7 @@ app_src/config/db.php
 # Python caches
 __pycache__/
 *.pyc
+
+# Local tool caches
+.pnpm/
+.cache/
