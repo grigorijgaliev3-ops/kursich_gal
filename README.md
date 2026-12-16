@@ -5,6 +5,17 @@
 
 GitHub: <https://github.com/grigorijgaliev3-ops/kursich_gal>
 
+## Технологии
+
+- **Yii2 2.0.53** (PHP 8.5, MariaDB 11.8);
+- REST-слой: `yii\rest\Controller`, `yii\db\ActiveRecord`,
+  `yii\filters\auth\HttpBearerAuth`, `yii\web\UrlManager`,
+  `yii\web\UploadedFile`.
+
+Приложение написано вручную на компонентах Yii2, без Gii-генерации CRUD:
+REST-контроллеры и модели используют стандартные классы фреймворка, но
+маршрутизация и действия описаны явно.
+
 ## Адрес развёрнутого приложения
 
 - Сайт: <http://k-galiev.xn--80ahdri7a.site/>
