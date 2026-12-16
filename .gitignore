@@ -15,3 +15,11 @@ __pycache__/
 # Local tool caches
 .pnpm/
 .cache/
+
+# Local working materials for the explanatory note
+friend_note.docx
+friend_note_dump.txt
+tz_dump.txt
+build_note.py
+finalize_note.py
+note_content.py
